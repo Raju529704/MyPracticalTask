@@ -1,0 +1,34 @@
+﻿@model MyPracticalTask.Models.BetBuilderViewModel
+
+<h4></h4>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Betslip Selection</h3>
+        <select class="form-select" aria-label="Select Market">
+            @foreach (var market in Model.Markets)
+            {
+                <option value="@market.MarketId">@market.MarketName</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-6">
+        <h3>Legs</h3>
+        <select class="form-select" aria-label="Select Leg">
+            @foreach (var leg in Model.Legs)
+            {
+                <option value="@leg.selectionId">@leg.selectionValue</option>
+            }
+        </select>
+    </div>
+</div>
+
+<div class="my-4">
+    <h3>Bet Information</h3>
+
+    <p>Total Odds: @Model.Bet.TotalOdds</p>
+    <p>Legs: @Model.Bet.Legs</p>
+    <p>Pot1 Count: @Model.Bet.Pot1count</p>
+</div>
+
